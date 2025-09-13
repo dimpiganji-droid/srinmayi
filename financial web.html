@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Financial Tool Dashboard</title>
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #2a9d8f;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        nav {
+            background: #264653;
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #2a9d8f;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Dashboard grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 1rem;
+            color: #264653;
+        }
+
+        /* Expense form */
+        form label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            color: #264653;
+        }
+
+        form input,
+        form select,
+        form button {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        form button {
+            background-color: #2a9d8f;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #264653;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .alert-warning {
+            background-color: #e76f51;
+        }
+
+        .alert-success {
+            background-color: #2a9d8f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>AI Financial Tool</header>
+
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Add Expense</a>
+        <a href="#">Goals</a>
+        <a href="#">Alerts</a>
+        <a href="#">Analytics</a>
+    </nav>
+
+    <main>
+
+        <section class="dashboard-grid">
+
+            <!-- Expense Categorization Card -->
+            <div class="card">
+                <h2>Automated Expense Categorization</h2>
+                <form id="expense-form">
+                    <label for="desc">Description</label>
+                    <input type="text" id="desc" placeholder="e.g. Grocery store" required />
+
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" step="0.01" min="0" required />
+
+                    <label for="category">Category (Auto-categorized)</label>
+                    <input type="text" id="category" readonly placeholder="Category will auto-appear" />
+
+                    <button type="submit">Add Expense</button>
+                </form>
+            </div>
+
+            <!-- Predictive Spending Analysis -->
+            <div class="card">
+                <h2>Predictive Spending Analysis</h2>
+                <p>Next month you might spend <strong>$1,250</strong> based on your current habits.</p>
+                <!-- Placeholder for charts -->
+                <div
+                    style="height:150px; background:#e0f7fa; border-radius: 4px; display:flex; align-items:center; justify-content:center; color:#00796b;">
+                    [Predictive Chart Placeholder]
+                </div>
+            </div>
+
+            <!-- Goal Tracking -->
+            <div class="card">
+                <h2>Goal Tracking</h2>
+                <p>Savings Goal: $5,000</p>
+                <p>Current Progress: $2,150 (43%)</p>
+                <div style="background:#ddd; border-radius: 8px; height: 20px; overflow: hidden;">
+                    <div style="background:#2a9d8f; width: 43%; height: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Budget Alerts -->
+            <div class="card">
+                <h2>Budget Alerts</h2>
+                <div class="alert alert-warning">
+                    Warning: You have used 90% of your Entertainment budget!
+                </div>
+                <div class="alert alert-success">
+                    Good job! You are within budget for Food and Dining.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // Placeholder for automated expense categorization
+        // Simple keyword-based example:
+        const categories = {
+            grocery: ["grocery", "supermarket", "market", "food"],
+            entertainment: ["movie", "concert", "theater", "netflix", "entertainment"],
+            transport: ["uber", "taxi", "bus", "train", "transport"],
+            bills: ["electricity", "water", "gas", "internet", "bill"],
+            dining: ["restaurant", "dinner", "lunch", "breakfast", "cafe"]
+        };
+
+        function categorizeExpense(description) {
+            description = description.toLowerCase();
+            for (const [cat, keywords] of Object.entries(categories)) {
+                for (const kw of keywords) {
+                    if (description.includes(kw)) {
+                        return cat.charAt(0).toUpperCase() + cat.slice(1);
+                    }
+                }
+            }
+            return "Other";
+        }
+
+        const descInput = document.getElementById('desc');
+        const categoryInput = document.getElementById('category');
+
+        descInput.addEventListener('input', () => {
+            const category = categorizeExpense(descInput.value);
+            categoryInput.value = category;
+        });
+
+        document.getElementById('expense-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert(`
